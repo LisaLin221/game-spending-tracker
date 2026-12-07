@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+ <head>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1">
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   遊戲收藏與課金紀錄
+  </title>
+  <link href="styles.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="app-shell">
+   <aside class="sidebar">
+    <div class="brand">
+     <div class="brand-mark">
+      ✦
+     </div>
+     <div>
+      <strong>
+       遊戲收藏紀錄
+      </strong>
+      <span>
+       COLLECTION &amp; SPENDING
+      </span>
+     </div>
+    </div>
+    <nav>
+     <button class="nav-item active" data-page="merch">
+      <i class="ph ph-storefront">
+      </i>
+      週邊櫥櫃
+     </button>
+     <button class="nav-item" data-page="cards">
+      <span class="flower-icon">
+       ✿
+      </span>
+      滿花紀錄
+     </button>
+     <button class="nav-item" data-page="payments">
+      <i class="ph ph-credit-card">
+      </i>
+      每月課金
+     </button>
+    </nav>
+   </aside>
+   <main class="main">
+    <header class="mobile-header">
+     <button id="menuBtn">
+      ☰
+     </button>
+     <strong>
+      遊戲收藏紀錄
+     </strong>
+    </header>
+    <div class="demo-notice" hidden="" id="demoNotice">
+     展示模式 · 使用虛構資料，重新整理後會還原；不會連線到私人資料庫。
+    </div>
+    <section class="page active" id="merchPage">
+     <div class="page-head">
+      <div>
+       <p class="eyebrow">
+        COLLECTION
+       </p>
+       <h1>
+        週邊櫥櫃
+       </h1>
+       <p>
+        把各項週邊和購入價格都留在這裡。
+       </p>
+      </div>
+      <button class="primary" data-add="merch">
+       ＋ 新增週邊
+      </button>
+     </div>
+     <div class="stats two">
+      <article>
+       <span>
+        收藏數量
+       </span>
+       <strong id="merchCount">
+        0
+       </strong>
+       <small>
+        件收藏
+       </small>
+      </article>
+      <article>
+       <span>
+        週邊總價值
+       </span>
+       <strong id="merchTotal">
+        NT$ 0
+       </strong>
+       <small>
+        目前登錄總額
+       </small>
+      </article>
+     </div>
+     <div class="category-tabs" id="merchCategoryTabs">
+     </div>
+     <div class="card-grid" id="merchGrid">
+     </div>
+    </section>
+    <section class="page" id="cardsPage">
+     <div class="page-head">
+      <div>
+       <p class="eyebrow">
+        BLOOM RECORD
+       </p>
+       <h1>
+        滿花紀錄
+       </h1>
+       <p>
+        記住每一次滿花用了多少抽。
+       </p>
+      </div>
+      <button class="primary" data-add="card">
+       ＋ 新增卡面
+      </button>
+     </div>
+     <div class="stats three">
+      <article>
+       <span>
+        滿花卡片
+       </span>
+       <strong id="cardCount">
+        0
+       </strong>
+       <small>
+        張卡片
+       </small>
+      </article>
+      <article>
+       <span>
+        總抽數
+       </span>
+       <strong id="pullTotal">
+        0
+       </strong>
+       <small>
+        抽
+       </small>
+      </article>
+      <article>
+       <span>
+        平均滿花
+       </span>
+       <strong id="pullAvg">
+        0
+       </strong>
+       <small>
+        抽 / 張
+       </small>
+      </article>
+     </div>
+     <div class="card-grid" id="cardGrid">
+     </div>
+    </section>
+    <section class="page" id="paymentsPage">
+     <div class="page-head">
+      <div>
+       <p class="eyebrow">
+        SPENDING
+       </p>
+       <h1>
+        每月課金
+       </h1>
+       <p>
+        依年份與月份查看課金總額及每筆明細。
+       </p>
+      </div>
+      <button class="primary" data-add="payment">
+       ＋ 新增課金
+      </button>
+     </div>
+     <div class="toolbar">
+      <label>
+       年份
+       <select id="yearSelect">
+       </select>
+      </label>
+      <button class="ghost" id="managePackages">
+       管理常用禮包
+      </button>
+     </div>
+     <div class="month-tabs" id="monthTabs">
+     </div>
+     <div class="stats three">
+      <article>
+       <span id="monthLabel">
+        本月課金
+       </span>
+       <strong id="monthTotal">
+        NT$ 0
+       </strong>
+       <small id="monthCount">
+        0 次課金
+       </small>
+      </article>
+      <article>
+       <span>
+        今年累積
+       </span>
+       <strong id="yearTotal">
+        NT$ 0
+       </strong>
+       <small>
+        所選年份
+       </small>
+      </article>
+      <article>
+       <span>
+        平均單筆
+       </span>
+       <strong id="paymentAvg">
+        NT$ 0
+       </strong>
+       <small>
+        所選月份
+       </small>
+      </article>
+     </div>
+     <div class="panel chart-panel">
+      <div class="panel-title">
+       <div>
+        <h2>
+         年度每月課金趨勢
+        </h2>
+        <small id="chartYearLabel">
+        </small>
+       </div>
+       <span id="chartYearTotal">
+       </span>
+      </div>
+      <div class="spending-chart" id="spendingChart">
+      </div>
+     </div>
+     <div class="panel">
+      <div class="panel-title">
+       <h2>
+        課金明細
+       </h2>
+       <span id="detailCount">
+        0 筆
+       </span>
+      </div>
+      <div class="payment-list" id="paymentList">
+      </div>
+     </div>
+    </section>
+   </main>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop">
+   <div class="modal">
+    <div class="modal-head">
+     <div>
+      <p class="eyebrow" id="modalEyebrow">
+       NEW RECORD
+      </p>
+      <h2 id="modalTitle">
+       新增
+      </h2>
+     </div>
+     <button class="icon-btn" id="closeModal">
+      ×
+     </button>
+    </div>
+    <form id="recordForm">
+     <div id="formFields">
+     </div>
+     <div class="modal-actions">
+      <button class="ghost" id="cancelModal" type="button">
+       取消
+      </button>
+      <button class="primary" type="submit">
+       儲存
+      </button>
+     </div>
+    </form>
+   </div>
+  </div>
+  <div class="toast" id="toast">
+   已儲存
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js">
+  </script>
+  <script src="demo.js">
+  </script>
+  <script src="app.js">
+  </script>
+ </body>
+</html>

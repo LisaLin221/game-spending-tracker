@@ -1,0 +1,15 @@
+{
+  "name": "game-spending-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive game collection and spending tracker powered by Cloudflare Workers, D1 and R2.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --check public/app.js && node --check public/demo.js && node --check worker.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
